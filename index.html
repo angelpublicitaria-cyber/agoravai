@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Infoproduto em 24h - Crie e Venda Seu Curso Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 14px;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .cta-button:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+        }
+
+        .benefits {
+            padding: 60px 20px;
+            background: white;
+        }
+
+        .benefits h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .benefit-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .benefit-card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .benefit-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .benefit-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+
+        .benefit-card p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .features {
+            padding: 60px 20px;
+            background: #f8f9fa;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .feature-check {
+            color: #2ecc71;
+            font-size: 24px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .feature-item p {
+            color: #555;
+            font-size: 15px;
+        }
+
+        .pricing {
+            padding: 60px 20px;
+            background: white;
+        }
+
+        .pricing h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .pricing-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 400px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .pricing-card h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .price-period {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .pricing-features {
+            text-align: left;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .pricing-features li {
+            margin-bottom: 10px;
+            list-style: none;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .pricing-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2ecc71;
+            font-weight: bold;
+        }
+
+        .testimonials {
+            padding: 60px 20px;
+            background: #f8f9fa;
+        }
+
+        .testimonials h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-text {
+            color: #666;
+            margin-bottom: 20px;
+            font-style: italic;
+            font-size: 14px;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 14px;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            nav a {
+                margin-left: 15px;
+                font-size: 12px;
+            }
+
+            .benefits h2,
+            .features h2,
+            .pricing h2,
+            .testimonials h2,
+            .cta-section h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <a href="#" class="logo">🚀 InfoProduto 24h</a>
+            <nav>
+                <a href="#beneficios">Benefícios</a>
+                <a href="#recursos">Recursos</a>
+                <a href="#preco">Preço</a>
+                <a href="#depoimentos">Depoimentos</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Crie Seu Infoproduto em 24 Horas</h1>
+            <p>Transforme seu conhecimento em renda passiva. Lanç seu curso online pronto para vender sem complicações.</p>
+            <button class="cta-button" onclick="scrollToSection('preco')">Começar Agora - R$ 97</button>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits" id="beneficios">
+        <div class="container">
+            <h2>Por Que Escolher Nosso Método?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">⚡</div>
+                    <h3>24 Horas</h3>
+                    <p>Você terá seu infoproduto completo e pronto para vender em apenas um dia</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💰</div>
+                    <h3>Renda Passiva</h3>
+                    <p>Ganhe enquanto dorme. Seu conteúdo trabalha para você 24/7</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📚</div>
+                    <h3>Sem Técnica</h3>
+                    <p>Nenhum conhecimento técnico necessário. Tudo é passo a passo</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>Pronto para Vender</h3>
+                    <p>Estrutura de vendas pronta. Você só precisa compartilhar o link</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔒</div>
+                    <h3>Seguro</h3>
+                    <p>Acesso protegido para seus alunos. Conteúdo seguro e organizado</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📈</div>
+                    <h3>Escalável</h3>
+                    <p>Comece pequeno e cresça. Quantos alunos quiser, sem limites</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="recursos">
+        <div class="container">
+            <h2>O Que Você Recebe</h2>
+            <div class="features-list">
+                <div class="feature-item">
+                    <span class="feature-check">✓</span>
+                    <p>Roteiro completo para criar seu infoproduto</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-check">✓</span>
+                    <p>Plataforma de hospedagem de cursos</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-check">✓</span>
+                    <p>Página de vendas pronta e otimizada</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-check">✓</span>
+                    <p>Sistema de cobrança integrado</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-check">✓</span>
+                    <p>Certificado de conclusão para alunos</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-check">✓</span>
+                    <p>Acesso a comunidade exclusiva no WhatsApp</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-check">✓</span>
+                    <p>Suporte por 30 dias</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-check">✓</span>
+                    <p>Bônus: 5 templates de emails de venda</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="preco">
+        <div class="container">
+            <h2>Pronto Para Começar?</h2>
+            <div class="pricing-card">
+                <h3>Acesso Completo</h3>
+                <div class="price">R$ 97</div>
+                <div class="price-period">pagamento único</div>
+                <ul class="pricing-features">
+                    <li>Acesso imediato a todo conteúdo</li>
+                    <li>Hospedagem por 12 meses</li>
+                    <li>Atualização de conteúdos incluída</li>
+                    <li>Garantia de 7 dias ou dinheiro de volta</li>
+                </ul>
+                <button class="cta-button" onclick="alert('Redirecionando para checkout... (Integre aqui seu link de pagamento)')">Comprar Agora</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="depoimentos">
+        <div class="container">
+            <h2>Veja O Que Nossos Clientes Dizem</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <div class="testimonial-text">"Consegui criar e vender meu primeiro curso em menos de 24h! Faturei R$ 3.000 na primeira semana!"</div>
+                    <div class="testimonial-author">- Maria Silva, Consultora</div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-text">"Super fácil de usar. Nem sabia nada de tecnologia e consegui tudo perfeito. Recomendo muito!"</div>
+                    <div class="testimonial-author">- João Santos, Coach</div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-text">"Melhor investimento que fiz. Agora tenho renda passiva e continuo crescendo cada mês."</div>
+                    <div class="testimonial-author">- Ana Costa, Professora</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Não Deixe Para Depois</h2>
+            <p>Quantos mais alunos você poderia ter se começasse hoje?</p>
+            <button class="cta-button" onclick="alert('Redirecionando para checkout... (Integre aqui seu link de pagamento)')">Garantir Meu Acesso - R$ 97</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Infoproduto em 24h. Todos os direitos reservados.</p>
+        <p style="margin-top: 10px; font-size: 12px;">AVISO: Este é um site de teste para fins educacionais</p>
+    </footer>
+
+    <script>
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
